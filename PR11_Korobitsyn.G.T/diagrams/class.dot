@@ -1,0 +1,19 @@
+digraph C {
+graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.48];
+node [shape=record, style="filled", fontname="Arial", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+edge [fontname="Arial", fontsize=9, color="#555555"];
+rec [label="{ClientRecord\\nrecord|inn: String\\lname: String\\lemail: String\\lmanager: String (variant 16)\\l}", fillcolor="#D9EAD3", color="#548235"];
+parser [label="{ClientParser||+ parse(line, lineNumber): ClientRecord\\l}"];
+validator [label="{ClientValidator||+ validate(record, lineNumber): void\\l}"];
+imp [label="{ClientImporter|- parser\\l- validator\\l- importedInns\\l|+ importFromFile(Path): ImportResult\\l}", fillcolor="#FFF2CC"];
+result [label="{ImportResult|- accepted: int\\l- rejected: int\\l- errors: List of String\\l- clients: List of ClientRecord\\l|+ addAccepted(...)\\l+ addRejected(...)\\l+ accepted()\\l+ rejected()\\l+ errors()\\l+ clients()\\l}"];
+check [label="{SelfCheck||+ main(args)\\l+ addManagerCount(ImportResult): Map of manager counts\\l}", fillcolor="#E4DFEC", color="#7030A0"];
+imp -> parser [label="uses"];
+imp -> validator [label="uses"];
+imp -> result [label="creates / returns"];
+parser -> rec [label="creates"];
+validator -> rec [label="validates"];
+result -> rec [label="stores"];
+check -> imp [label="tests"];
+check -> result [label="analyses"];
+}

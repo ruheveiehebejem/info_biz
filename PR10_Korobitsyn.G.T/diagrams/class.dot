@@ -1,0 +1,18 @@
+digraph C {
+graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.35, ranksep=0.45];
+node [shape=record, style="filled", fontname="Arial", fontsize=10, color="#2F5597", fillcolor="#F7FBFF"];
+edge [fontname="Arial", fontsize=9, color="#555555"];
+p [label="{DeliveryPolicy||+ supports(DeliveryRequest) boolean\l+ calculateCost(DeliveryRequest) double\l}", fillcolor="#D9EAF7"];
+std [label="{StandardCourierPolicy||+ supports(...)\l+ calculateCost(...)\l}"];
+exp [label="{ExpressPolicy||+ supports(...)\l+ calculateCost(...)\l}"];
+pick [label="{PickupPolicy||+ supports(...)\l+ calculateCost(...)\l}"];
+postal [label="{PostalPolicy\nВариант 16||+ supports(...)\l+ calculateCost(...)\l}", fillcolor="#D9EAD3", color="#548235"];
+f [label="{DeliveryPolicyFactory||+ get(DeliveryType) DeliveryPolicy\l}"];
+s [label="{DeliveryService|- factory: DeliveryPolicyFactory\l|+ calculate(DeliveryRequest) double\l+ addPostalCost(DeliveryService, DeliveryRequest) double\l}", fillcolor="#FFF2CC"];
+std -> p [label="implements", arrowhead=empty, style=dashed];
+exp -> p [label="implements", arrowhead=empty, style=dashed];
+pick -> p [label="implements", arrowhead=empty, style=dashed];
+postal -> p [label="implements", arrowhead=empty, style=dashed, color="#548235"];
+f -> p [label="creates", style=dashed, arrowhead=open];
+s -> f [label="uses", arrowtail=odiamond, dir=both];
+}

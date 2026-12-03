@@ -1,0 +1,39 @@
+PASS 01 topSales filters and sorts descending
+PASS 02 topSales empty source returns empty list
+PASS 03 topSales no sale reaches threshold
+PASS 04 topSales respects limit
+PASS 05 topSales does not modify source (R1)
+PASS 06 maxSale returns S3
+PASS 07 maxSale empty source returns Optional.empty
+PASS 08 maxSale one item returns that item
+PASS 09 totalsByManager groups and sums
+PASS 10 totalsByManager empty source returns empty map
+PASS 11 totalsByManager one manager returns one key
+PASS 12 averageByRegion calculates Moscow average
+PASS 13 averageByRegion unknown region returns 0.0
+PASS 14 averageByRegion empty source returns 0.0
+PASS 15 Comparator sorts amount descending
+PASS 16 thenComparing sorts equal amounts by manager
+PASS 17 topSales has no external side effects
+PASS 18 Stream filter-sorted-limit-collect returns new list
+PASS 19 Variant 16A includes amount exactly 50,000
+PASS 20 Variant 16A excludes amount below 50,000
+PASS 21 Variant 16B returns regional top-N descending
+PASS 22 Variant 16B missing region returns empty list
+--- DATA-DRIVEN: data/sample.csv ---
+PASS data/S1 region=Moscow expected=OUT
+PASS data/S2 region=SPb expected=OUT
+PASS data/S3 region=Moscow expected=TOP2
+PASS data/S4 region=Kazan expected=OUT
+PASS data/S5 region=SPb expected=TOP2
+PASS data/S6 region=Kazan expected=TOP2
+PASS data/S7 region=Moscow expected=TOP2
+PASS data/S8 region=Kazan expected=OUT
+PASS data/S9 region=Moscow expected=OUT
+PASS data/S10 region=SPb expected=TOP2
+PASS data/S11 region=Moscow expected=OUT
+PASS data/S12 region=Kazan expected=TOP2
+DATA loaded sales: 12
+DATA top-2 Moscow: [Sale[id=S7, manager=Lee, region=Moscow, amount=310000.0], Sale[id=S3, manager=Ivanov, region=Moscow, amount=240000.0]]
+DATA totals by manager: {Smirnova=290000.0, Petrova=332000.0, Lee=355000.0, Orlov=130000.0, Sidorov=270000.0, Ivanov=465000.0}
+RESULT: 34 PASS, 0 FAIL

@@ -1,0 +1,15 @@
+id;manager;region;amount;expected
+# Исходные данные из приложения А
+S1;Ivanov;Moscow;150000;OUT
+S2;Petrova;SPb;92000;OUT
+S3;Ivanov;Moscow;240000;TOP2
+S4;Lee;Kazan;45000;OUT
+S5;Petrova;SPb;180000;TOP2
+S6;Ivanov;Kazan;75000;TOP2
+S7;Lee;Moscow;310000;TOP2
+S8;Petrova;Kazan;60000;OUT
+# Дополнительные строки варианта 16
+S9;Smirnova;Moscow;50000;OUT
+S10;Sidorov;SPb;270000;TOP2
+S11;Smirnova;Moscow;240000;OUT
+S12;Orlov;Kazan;130000;TOP2

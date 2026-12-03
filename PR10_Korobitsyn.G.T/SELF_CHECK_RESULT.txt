@@ -1,0 +1,34 @@
+PASS 01 DeliveryRequest record creation
+PASS 02 record stores supplied negative distance
+PASS 03 three base policies implement DeliveryPolicy
+PASS 04 Standard supports weight 15
+PASS 05 Standard rejects weight 25
+PASS 06 Standard cost formula and minimum
+PASS 07 Express supports weight 5
+PASS 08 Express rejects weight 15
+PASS 09 Express cost formula
+PASS 10 Pickup supports request
+PASS 11 Pickup is free
+PASS 12 Factory returns StandardCourierPolicy
+PASS 13 Factory returns ExpressPolicy
+PASS 14 Factory returns PickupPolicy
+PASS 15 Service calculates STANDARD polymorphically
+PASS 16 Service calculates EXPRESS polymorphically
+PASS 17 Service calculates PICKUP polymorphically
+PASS 18 Unsupported request throws IllegalArgumentException
+PASS 19 Variant 16A POSTAL supports weight 2
+PASS 20 Variant 16A POSTAL rejects weight above 2
+PASS 21 Variant 16B addPostalCost calculates POSTAL
+PASS 22 Variant 16B addPostalCost preserves distance formula
+PASS data/1
+PASS data/2
+PASS data/3
+PASS data/4
+PASS data/5
+PASS data/6
+PASS data/7
+PASS data/8
+PASS data/9
+PASS data/10
+PASS data/11
+RESULT: 33 PASS, 0 FAIL

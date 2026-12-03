@@ -1,0 +1,16 @@
+digraph Classes {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.45, ranksep=0.55, labelloc=t, label="Диаграмма классов", fontname="Times New Roman", fontsize=18];
+  node [shape=record, style="filled", fontname="Times New Roman", fontsize=10, color="#2F5597", fillcolor="#F7FBFF", margin="0.12,0.08"];
+  edge [fontname="Times New Roman", fontsize=9, color="#555555"];
+  wh [label="{Warehouse|- items: Map&lt;String, StockItem&gt;\l- movements: List&lt;StockMovement&gt;\l|+ addItem(item: StockItem): void\l+ receive(code: String, q: int): void\l+ issue(code: String, q: int): void\l+ findByCategory(c: Category): List&lt;StockItem&gt;\l+ totalsByCategory(): Map&lt;Category, Integer&gt;\l+ itemsCount(): int\l+ movementsCount(): int\l+ addUnconfirmedMovements(wh: Warehouse): List&lt;StockMovement&gt;\l}", fillcolor="#EAF2F8"];
+  si [label="{StockItem|- code: String (final)\l- name: String (final)\l- category: Category (final)\l- quantity: int\l|+ StockItem(code, name, category, quantity)\l+ increase(q: int): void\l+ decrease(q: int): void\l+ getCode(): String\l+ getName(): String\l+ getCategory(): Category\l+ getQuantity(): int\l+ equals(Object): boolean\l+ hashCode(): int\l}"];
+  sm [label="{StockMovement (record)|itemCode: String\ltype: MovementType\lquantity: int\lconfirmed: boolean\l}"];
+  cat [label="{Category (enum)|COMPUTER\lDISPLAY\lPERIPHERAL\lNETWORK\l}"];
+  mt [label="{MovementType (enum)|RECEIVE\lISSUE\l}"];
+  sc [label="{SelfCheck|+ main(args: String[]): void\l}"];
+  wh -> si [dir=both, arrowtail=diamond, arrowhead=none, label="items 0..*"];
+  wh -> sm [dir=both, arrowtail=diamond, arrowhead=none, label="movements 0..*"];
+  si -> cat [arrowhead=vee, label="category"];
+  sm -> mt [arrowhead=vee, label="type"];
+  sc -> wh [style=dashed, arrowhead=vee, label="tests"];
+}

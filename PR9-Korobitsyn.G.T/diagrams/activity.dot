@@ -1,0 +1,30 @@
+digraph Activity {
+  graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.30, ranksep=0.40, labelloc=t, label="Activity-диаграмма складской операции", fontname="Times New Roman", fontsize=18];
+  node [shape=box, style="rounded,filled", fontname="Times New Roman", fontsize=11, color="#2F5597", fillcolor="#EAF2F8", margin="0.14,0.10"];
+  edge [fontname="Times New Roman", fontsize=10, color="#555555"];
+  start [label="Начало", shape=oval, fillcolor="#E2F0D9", color="#548235"];
+  operation [label="Получить тип операции, код и количество", shape=parallelogram, fillcolor="#E4DFEC", color="#7030A0"];
+  lookup [label="Найти позицию: items.get(code)"];
+  exists [label="Позиция существует?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  valid [label="Количество допустимо?\nq > 0 (и для issue остаток ≥ q)", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  type [label="Тип операции?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  large [label="Для receive: q > 500?", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+  pending [label="Добавить RECEIVE\nconfirmed = false\nостаток не менять", fillcolor="#FCE4D6", color="#C65911"];
+  receive [label="Увеличить остаток\nДобавить RECEIVE, confirmed = true"];
+  issue [label="Уменьшить остаток\nДобавить ISSUE, confirmed = true"];
+  error [label="Вернуть IllegalArgumentException", fillcolor="#F4CCCC", color="#C00000"];
+  end [label="Завершение", shape=oval, fillcolor="#E2F0D9", color="#548235"];
+  start -> operation -> lookup -> exists;
+  exists -> valid [label="да"];
+  exists -> error [label="нет"];
+  valid -> type [label="да"];
+  valid -> error [label="нет"];
+  type -> large [label="receive"];
+  type -> issue [label="issue"];
+  large -> pending [label="да"];
+  large -> receive [label="нет"];
+  pending -> end;
+  receive -> end;
+  issue -> end;
+  error -> end;
+}

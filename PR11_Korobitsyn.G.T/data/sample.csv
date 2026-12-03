@@ -1,0 +1,13 @@
+inn;name;email;manager
+# Корректные записи
+7701234567;Alpha LLC;office@alpha.ru;Иванов Иван
+781234567890;Beta Inc;info@beta.com;Петров Петр
+1234567890;Gamma Ltd;mail@gamma.ru;Иванов Иван
+# Ошибки базовых правил
+123;Bad Inn;bad@example.com;Сидоров Сидор
+7700000000;No Mail;wrongmail;Иванов Иван
+9876543210;Empty Manager;valid@example.com;
+# Дубликат ИНН (отклоняется)
+7701234567;Duplicate;duplicate@example.com;Петров Петр
+# Корректная запись после ошибок
+5555555555;After Errors;after@example.com;Петров Петр

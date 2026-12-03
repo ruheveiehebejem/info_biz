@@ -1,0 +1,31 @@
+PASS 01 Parser creates ClientRecord
+PASS 02 Parser rejects wrong field count
+PASS 03 Parser preserves empty fields
+PASS 04 Validator accepts 10-digit INN
+PASS 05 Validator accepts 12-digit INN
+PASS 06 Validator rejects 11-digit INN
+PASS 07 Validator rejects letters in INN
+PASS 08 Validator accepts email with @
+PASS 09 Validator rejects email without @
+PASS 10 Validator rejects empty manager
+PASS 11 Import valid file
+PASS 12 Import continues after bad rows
+PASS 13 Errors include source line numbers
+PASS 14 Missing file throws IOException
+PASS 15 Header is skipped
+PASS 16 Duplicate INN is rejected
+PASS 17 Empty and comment lines ignored
+PASS 18 ImportResult exposes immutable errors
+PASS 19 Variant 16A parser reads manager
+PASS 20 Variant 16A validator requires manager
+PASS 21 Variant 16B counts clients by manager
+PASS 22 Variant 16B excludes rejected rows
+PASS DATA accepted count
+PASS DATA rejected count
+DATA ERROR строка 7: ИНН должен содержать 10 или 12 цифр
+DATA ERROR строка 8: email должен содержать один @ и непустые части
+DATA ERROR строка 9: ФИО менеджера не должно быть пустым
+DATA ERROR строка 11: дубликат ИНН 7701234567
+PASS DATA manager statistics available
+DATA RESULT: accepted=4, rejected=4, managers={Иванов Иван=2, Петров Петр=2}
+RESULT: 25 PASS, 0 FAIL

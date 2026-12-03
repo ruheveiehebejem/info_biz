@@ -1,0 +1,29 @@
+digraph G {
+graph [rankdir=TB, bgcolor="white", pad=0.25, nodesep=0.30, ranksep=0.42, size="13,9!"];
+node [shape=box, style="rounded,filled", fontname="Arial", fontsize=11, color="#2F5597", fillcolor="#EAF2F8", margin="0.14,0.10"];
+edge [fontname="Arial", fontsize=9, color="#555555"];
+start [label="Начало", shape=oval, fillcolor="#E2F0D9", color="#548235"];
+source [label="Получить List<Sale> sales", shape=parallelogram, fillcolor="#E4DFEC", color="#7030A0"];
+branch [label="Выбрать аналитический метод", shape=diamond, fillcolor="#FFF2CC", color="#BF9000"];
+top [label="topSales: stream() → filter(amount >= min)", fillcolor="#D9EAD3", color="#548235"];
+sort [label="sorted(Comparator): amount по убыванию\\nthenComparing(manager)"];
+limit [label="limit(n) → collect(toList())"];
+max [label="max(Comparator) → Optional<Sale>"];
+totals [label="collect(groupingBy(manager, summingDouble(amount)))"];
+avg [label="filter(region) → mapToDouble(amount)\\n→ average() → orElse(0.0)"];
+region [label="Вариант 16Б: filter(region)\\n→ sorted(amount desc) → limit(n)\\n→ collect(toList())", fillcolor="#D9EAD3", color="#548235"];
+result [label="Вернуть новый результат\\n(List / Optional / Map / double)", fillcolor="#E2F0D9", color="#548235"];
+end [label="Завершение", shape=oval, fillcolor="#FCE4D6", color="#C65911"];
+start -> source -> branch;
+branch -> top [label="topSales"];
+top -> sort -> limit -> result;
+branch -> max [label="maxSale"];
+max -> result;
+branch -> totals [label="totalsByManager"];
+totals -> result;
+branch -> avg [label="averageByRegion"];
+avg -> result;
+branch -> region [label="topSalesByRegion"];
+region -> result;
+result -> end;
+}
