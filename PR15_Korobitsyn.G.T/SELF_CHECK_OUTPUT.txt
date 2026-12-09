@@ -1,0 +1,37 @@
+PASS 01 request record/accessors
+PASS 02 email supports valid address
+PASS 03 email rejects address without @
+PASS 04 email send succeeds
+PASS 05 SMS supports valid phone
+PASS 06 SMS rejects phone without plus
+PASS 07 SMS send succeeds
+PASS 08 INTERNAL supports non-empty id
+PASS 09 INTERNAL rejects empty id
+PASS 10 factory creates EmailChannel
+PASS 11 factory creates SmsChannel
+PASS 12 factory creates InternalChannel
+PASS 13 service sends valid EMAIL
+PASS 14 service rejects invalid SMS recipient
+PASS 15 service rejects empty INTERNAL recipient
+PASS 16 service handles null type
+PASS 17 service handles empty message
+PASS 18 dependency injection uses provided factory
+PASS 19 factory registers MATRIX and service sends !/# room IDs
+PASS 20 MATRIX rejects empty or unprefixed room ID
+PASS 21 addMatrixCount counts MATRIX result only
+PASS 22 prepared result set counts successful MATRIX sends
+ИТОГО: 22 PASS, 0 FAIL
+CSV: data/sample.csv
+строка 3: SUCCESS (EMAIL: sent to user@example.com)
+строка 4: SUCCESS (SMS: sent to +79990000000)
+строка 5: SUCCESS (INTERNAL: sent to u-100)
+строка 7: REJECTED (invalid recipient)
+строка 8: REJECTED (invalid recipient)
+строка 9: REJECTED (invalid recipient)
+строка 10: REJECTED (invalid message)
+строка 12: SUCCESS (MATRIX: sent to !room:matrix.org)
+строка 13: SUCCESS (MATRIX: sent to #room:matrix.org)
+строка 14: REJECTED (invalid recipient)
+строка 15: REJECTED (invalid recipient)
+строка 17: SUCCESS (EMAIL: sent to boss@example.com)
+CSV итог: 6 успешно, 6 отклонено

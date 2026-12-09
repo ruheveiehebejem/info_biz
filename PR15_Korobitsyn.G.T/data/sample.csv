@@ -1,0 +1,17 @@
+type;recipient;message
+# === BASE channels ===
+EMAIL;user@example.com;Meeting moved
+SMS;+79990000000;Code 1234
+INTERNAL;u-100;Task updated
+# === Expected invalid cases ===
+EMAIL;user;Bad email without at
+SMS;89990000000;Bad phone without plus
+INTERNAL;;Empty recipient
+EMAIL;admin@example.com;
+# === VARIANT 16: MATRIX ===
+MATRIX;!room:matrix.org;Matrix notification
+MATRIX;#room:matrix.org;Matrix channel notification
+MATRIX;room:matrix.org;Invalid room id without prefix
+MATRIX;;Empty room id
+# === Continue after invalid cases ===
+EMAIL;boss@example.com;System notification

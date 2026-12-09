@@ -1,0 +1,36 @@
+digraph Classes {
+  graph [rankdir=TB, bgcolor="white", pad="0.25", nodesep="0.25", ranksep="0.38",
+         labelloc="t", label="ПР15 — Диаграмма классов (вариант 16)", fontsize=20,
+         fontname="DejaVu Sans", splines=polyline];
+  node [shape=record, style="filled", fillcolor="#EAF2F8", color="#3D5A73",
+        fontname="DejaVu Sans", fontsize=10, margin="0.08,0.06"];
+  edge [fontname="DejaVu Sans", fontsize=8, color="#34495E", arrowsize=0.65];
+
+  Request [label="{NotificationRequest «record»|type: ChannelType\lrecipient: String\lmessage: String\l}"];
+  Type [label="{ChannelType «enum»|EMAIL\lSMS\lINTERNAL\lMATRIX\l}"];
+  Result [label="{NotificationResult «record»|success: boolean\ldetails: String\l}"];
+  Service [label="{NotificationService|- factory: ChannelFactory\l+ notify(r): NotificationResult\l}", fillcolor="#D6EAF8"];
+  Factory [label="{ChannelFactory|+ get(t): NotificationChannel\l}"];
+  Contract [label="{NotificationChannel «interface»|+ supports(r): boolean\l+ send(r): NotificationResult\l}", fillcolor="#FCF3CF"];
+  Email [label="{EmailChannel|+ supports(r): boolean\l+ send(r): NotificationResult\l}"];
+  Sms [label="{SmsChannel|+ supports(r): boolean\l+ send(r): NotificationResult\l}"];
+  Internal [label="{InternalChannel|+ supports(r): boolean\l+ send(r): NotificationResult\l}"];
+  Matrix [label="{MatrixChannel «вариант 16»|+ supports(r): boolean\l+ send(r): NotificationResult\l}", fillcolor="#D6EAF8"];
+  Check [label="{SelfCheck|+ addMatrixCount(r): int\l+ countMatrixResults(list): int\l+ main(args): void\l}"];
+
+  {rank=same; Request; Type; Result}
+  {rank=same; Email; Sms}
+  {rank=same; Internal; Matrix}
+
+  Request -> Service [style=dashed, label="принимает"];
+  Service -> Factory [label="использует"];
+  Service -> Contract [style=dashed, label="вызывает"];
+  Factory -> Contract [style=dashed, label="создаёт"];
+  Type -> Factory [style=dashed, label="тип канала"];
+  Email -> Contract [arrowhead="empty"];
+  Sms -> Contract [arrowhead="empty"];
+  Internal -> Contract [arrowhead="empty"];
+  Matrix -> Contract [arrowhead="empty"];
+  Email -> Internal [style=invis, weight=20];
+  Sms -> Matrix [style=invis, weight=20];
+}

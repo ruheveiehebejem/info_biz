@@ -1,0 +1,11 @@
+digraph Classes {
+  rankdir=LR; graph [label="Диаграмма классов — ПР14, вариант 16", labelloc=t, fontsize=18];
+  node [shape=record, style="filled", fillcolor="#eef4fb", color="#345"];
+  EmployeePerformance [label="{EmployeePerformance «record»|salary: double\lkpiPercent: double\lrating: int\lyears: int\l}"];
+  BonusCalculator [label="{BonusCalculator|+ calculate(p): double\l+ addCompositionTest(): boolean\l- close(a,b): boolean\l}"];
+  BonusCalculatorTest [label="{BonusCalculatorTest|+ negativeSalaryMustBeRejected()\l+ boundaryAtEightyPercent()\l+ variantSixteenCapsBonusAtFiftyThousand()\l+ addCompositionTestChecksAllCoefficientCombinations()\l+ kpiBoundaryParameterized()\l}"];
+  SelfCheck [label="{SelfCheck|+ main(args): void\l- check(name, condition): void\l- runCsv(path): void\l}"];
+  EmployeePerformance -> BonusCalculator [label="передаётся в calculate"];
+  BonusCalculatorTest -> BonusCalculator [label="тестирует"];
+  SelfCheck -> BonusCalculator [label="проверяет"];
+}

@@ -1,0 +1,19 @@
+digraph Activity {
+  rankdir=TB; graph [label="Практическая работа №14 — цикл test-first, вариант 16", labelloc=t, fontsize=18];
+  node [shape=box, style="rounded,filled", fillcolor="#e8f1fb", color="#345"];
+  start [shape=ellipse, label="Начало", fillcolor="#d9ead3"];
+  spec [label="Изучить правило и ожидаемый результат"];
+  test [label="Написать тест на дефект / границу"];
+  run [label="Запустить mvn test"];
+  decision [shape=diamond, label="Тест падает
+ожидаемо?", fillcolor="#fff2cc"];
+  fix [label="Минимально исправить BonusCalculator"];
+  all [label="Повторно запустить весь набор тестов"];
+  cap [label="Проверить вариант 16:
+премия ≤ 50 000 и композиция коэффициентов"];
+  finish [shape=ellipse, label="Все тесты пройдены", fillcolor="#d9ead3"];
+  start -> spec -> test -> run -> decision;
+  decision -> fix [label="Да"];
+  decision -> test [label="Нет: уточнить тест"];
+  fix -> all -> cap -> finish;
+}
