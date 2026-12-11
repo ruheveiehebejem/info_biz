@@ -1,0 +1,31 @@
+PASS 01 StockItem constructor
+PASS 02 StockItem quantity < 0
+PASS 03 StockItem increase
+PASS 04 StockItem increase q <= 0
+PASS 05 StockItem decrease
+PASS 06 StockItem decrease below zero
+PASS 07 Warehouse addItem
+PASS 08 Warehouse duplicate code
+PASS 09 Warehouse addItem null
+PASS 10 Warehouse receive
+PASS 11 Warehouse receive unknown code
+PASS 12 Warehouse issue
+PASS 13 Warehouse issue exceeds stock
+PASS 14 Warehouse issue unknown code
+PASS 15 findByCategory matching
+PASS 16 findByCategory empty
+PASS 17 findByCategory returns copy
+PASS 18 totalsByCategory
+PASS 19 Variant A receive 500 is confirmed
+PASS 20 Variant A receive > 500 is unconfirmed
+PASS 21 Variant B finds unconfirmed movements
+PASS 22 Variant B returns a copy
+PASS data/1
+PASS data/2
+PASS data/3
+PASS data/4
+PASS data/5
+PASS data/6
+PASS data/7
+PASS data/8
+RESULT: 30 PASS, 0 FAIL
