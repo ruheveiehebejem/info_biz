@@ -1,0 +1,9 @@
+digraph Classes {
+  rankdir=TB; node [shape=record];
+  Document [label="{Document|id: String\lsizeKb: int\ltype: String\l}"];
+  ProcessingResult [label="{ProcessingResult|documentId: String\lchecksum: long\l}"];
+  DocumentProcessor [label="{DocumentProcessor|+ process(d): ProcessingResult\l}"];
+  BatchProcessor [label="{BatchProcessor|- processor: DocumentProcessor\l+ processAll(docs, poolSize): BatchResult\l- processChannel(...)\l}"];
+  BatchResult [label="{BatchResult|- success: AtomicInteger\l- errors: ConcurrentMap\l- bigFileCount: AtomicInteger\l+ registerSuccess()\l+ registerError(id,msg)\l+ registerBigFile()\l+ addBigFileCount(r): int\l}"];
+  BatchProcessor->DocumentProcessor [label="uses"]; BatchProcessor->BatchResult [label="creates / aggregates"]; DocumentProcessor->Document [label="reads"]; DocumentProcessor->ProcessingResult [label="returns"]; BatchProcessor->ProcessingResult [label="Future<ProcessingResult>"];
+}

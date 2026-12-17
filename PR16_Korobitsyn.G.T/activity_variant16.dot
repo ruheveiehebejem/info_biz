@@ -1,0 +1,22 @@
+digraph Activity {
+  rankdir=TB; node [shape=box, style="rounded"];
+  start [shape=oval,label="Начало / список документов"];
+  split [label="Разделить партию:
+sizeKb > 1000? (вариант 16)"];
+  regular [label="Обычный канал
+sizeKb <= 1000"]; big [label="Большой канал
+sizeKb > 1000"];
+  pool1 [label="Создать фиксированный пул
+1..8 (если канал не пуст)"]; pool2 [label="Создать отдельный фиксированный пул
+1..8 (если канал не пуст)"];
+  tasks1 [label="Callable<ProcessingResult>
+submit -> Future"]; tasks2 [label="Callable<ProcessingResult>
+submit -> Future"];
+  collect [label="Получить Future.get()
+для обоих каналов"]; decision [shape=diamond,label="Задача успешна?"];
+  success [label="registerSuccess()
+для большого канала: registerBigFile()"]; error [label="registerError(id, причина)"];
+  merge [label="Единый BatchResult"]; close [label="shutdown() + awaitTermination()
+при необходимости shutdownNow()"]; end [shape=oval,label="Возврат агрегата"];
+  start->split; split->regular; split->big; regular->pool1->tasks1->collect; big->pool2->tasks2->collect; collect->decision; decision->success [label="да"]; decision->error [label="нет"]; success->merge; error->merge; merge->close->end;
+}
